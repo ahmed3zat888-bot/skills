@@ -32,12 +32,38 @@ account credentials.
 ## Reading the output
 
 The multiple is the signal. The formula line is a judgement about the TITLE, matched against
-[the 21 formulas](../yt-script/hooks.json) - it is not a claim about why the video worked, and you
+[the 21 formulas](hooks.json) - it is not a claim about why the video worked, and you
 should say so when you present it.
 
 What to hand back: the top five with their multiples, the formula each used, and the ONE structural
 thing they share. Then the harder line - which of those the user could actually make this week, in
 their voice, with what they have.
+
+## Collecting through the connector
+
+`vidiq_outliers` is the fastest source. Pass `keyword` in the niche's own language and set `language`
+to match (`"ar"` for Arabic). Each result reports a breakout score, which is the video's views
+against its channel's typical video. Write the results to `collected.json` with that score as
+`multiple`:
+
+```json
+[{"channel":"...","title":"...","views":180700,"multiple":6.3,"url":"https://youtu.be/VIDEO_ID"}]
+```
+
+Rows that carry `multiple` are ranked on it directly. To compute the multiple yourself for named
+competitors, use `vidiq_channel_videos` per channel and leave `multiple` off; the four-video minimum
+then applies.
+
+These tools belong to the vidIQ connector. Each call spends the user's vidIQ credits, so fetch what the task needs and say what you fetched. If no `vidiq_*` tools are available, ask the user to paste or export the data instead, as before.
+
+## Language
+
+Work in the language the video is spoken in, and reply to the user in the language they write in.
+For an Arabic channel, write in Arabic, in the dialect the voice file shows (Egyptian, Gulf,
+Levantine or Modern Standard); do not default to Modern Standard for a creator who speaks a dialect.
+`swipe.py` names formulas for Arabic titles as well as English ones.
+
+Run the tools from this skill's folder. Everything they need is in it.
 
 ## The gate
 

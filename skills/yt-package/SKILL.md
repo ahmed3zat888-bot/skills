@@ -43,6 +43,16 @@ Generate ten titles, run them all through `title.py`, show the user the top thre
 and the specific issue on each. For the winner, write the thumbnail brief: the expression, the
 framing, the three words, and what the background has to do to hold contrast at feed size.
 
+## Language
+
+Work in the language the video is spoken in, and reply to the user in the language they write in.
+For an Arabic channel, write in Arabic, in the dialect the voice file shows (Egyptian, Gulf,
+Levantine or Modern Standard); do not default to Modern Standard for a creator who speaks a dialect.
+`title.py` reads Arabic titles and thumbnails: Arabic-Indic digits count as numbers, and the
+duplicate check ignores the article and attached prepositions. The all-caps check does not apply.
+
+Run the tools from this skill's folder. Everything they need is in it.
+
 ## The gate
 
 Nothing here publishes. This skill writes and you publish. Every output ends in a block the user

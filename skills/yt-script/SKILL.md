@@ -52,6 +52,16 @@ click the title promised, open a question the viewer cannot close, and prove the
 - the runtime estimate at 150 words per minute
 - one line naming which formula the winning hook used and why it fits this idea
 
+## Language
+
+Work in the language the video is spoken in, and reply to the user in the language they write in.
+For an Arabic channel, write in Arabic, in the dialect the voice file shows (Egyptian, Gulf,
+Levantine or Modern Standard); do not default to Modern Standard for a creator who speaks a dialect.
+`hookscore.py` scores Arabic hooks with Arabic word lists and formula patterns. Its calibration was
+on English hooks, so for Arabic use the panel to compare options with each other, not as a benchmark.
+
+Run the tools from this skill's folder. Everything they need is in it.
+
 ## The gate
 
 Nothing here publishes. This skill writes and you publish. Every output ends in a block the user

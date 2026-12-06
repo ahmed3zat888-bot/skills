@@ -419,7 +419,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## **MIT License (youtube-agent-skill)**
 
-The `skills/yt-*` folders are copied unmodified from https://github.com/Jakeschincariol/youtube-agent-skill (commit a2feb2104981a375ffd4f87ee04f4f5344ac43c6). The upstream `templates/voice.md` is included at `skills/yt-script/templates/voice.md`.
+The `skills/yt-*` folders are derived from https://github.com/Jakeschincariol/youtube-agent-skill (commit a2feb2104981a375ffd4f87ee04f4f5344ac43c6) and have been modified in this repository: Arabic support (`yt_text.py`, Arabic patterns in `hooks.json`), self-contained copies of shared files in each skill folder, start-only transcript and JSON retention input, and connector and language sections in each `SKILL.md`. The upstream `templates/voice.md` is included at `skills/yt-script/templates/voice.md`.
 
 MIT License
 

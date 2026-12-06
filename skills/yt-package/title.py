@@ -14,13 +14,25 @@ tail, a mobile one can lose the subject.
 """
 import json, re, sys, os
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import yt_text as T  # noqa: E402
+
 DESKTOP, MOBILE, HARD = 60, 40, 100
 VAGUE = {"amazing","incredible","insane","crazy","huge","massive","ultimate","best","powerful",
          "secret","revolutionary","mindblowing","epic","perfect","complete","everything"}
 STOP = {"the","a","an","of","for","to","in","on","and","or","is","are","with","your","you","my","i",
         "this","that","it","how","what","why"}
 
-def words(t): return re.findall(r"[a-z0-9']+", t.lower())
+def words(t): return T.tokens(t)
+
+def content(t):
+    """Meaning-bearing words as (stem, as-written) pairs; Arabic articles are removed from both."""
+    return [(b, s) for b, s in T.stems(t) if b not in STOP and not T.hit(b, T.STOP_AR)]
+
+def overlap(title, thumb):
+    """Title words the thumbnail repeats, as written in the title."""
+    th = set().union(*[T.loose(b) for b, _ in content(thumb)] or [set()])
+    return sorted({s for b, s in content(title) if T.loose(b) & th})
 
 def check(title, thumb=None):
     t = title.strip()
@@ -35,19 +47,18 @@ def check(title, thumb=None):
     caps = [w for w in t.split() if len(w) > 2 and w.isupper()]
     if len(caps) > 2: issues.append(("shouting", f"{len(caps)} all-caps words - two is the ceiling before it reads as spam"))
     elif caps: good.append(f"{len(caps)} all-caps word for emphasis")
-    v = [w for w in words(t) if w in VAGUE]
+    v = [s for b, s in T.stems(t) if b in VAGUE or T.hit(b, T.VAGUE_AR)]
     if v: issues.append(("vague", f"{', '.join(sorted(set(v)))} - swap for a number, a name or a date"))
-    nums = re.findall(r"\d[\d,.]*%?", t)
+    nums = re.findall(r"\d[\d,.]*%?", T.normalize(t))
     if nums: good.append(f"carries a concrete figure ({', '.join(nums[:3])})")
     else: issues.append(("no-number", "no number, date or name - the most reliable single fix"))
     if t.endswith("?"): good.append("open question in the title")
-    front = [w for w in words(t)[:3] if w not in STOP]
+    front = [w for w in words(t)[:3] if w not in STOP and not T.hit(w, T.STOP_AR)]
     if not front: issues.append(("front-load", "the first three words are all filler - move the subject forward"))
     if thumb:
-        tw, hw = set(words(t)) - STOP, set(words(thumb)) - STOP
-        shared = tw & hw
+        shared = overlap(t, thumb)
         if shared:
-            issues.append(("duplicate", f"thumbnail repeats the title on {', '.join(sorted(shared))} - "
+            issues.append(("duplicate", f"thumbnail repeats the title on {', '.join(shared)} - "
                                         "the thumbnail should say what the title does not"))
         else:
             good.append("thumbnail and title carry different words")
@@ -69,11 +80,11 @@ def main():
     if "--title" in a:
         rows = [check(a[a.index("--title") + 1], thumb)]
     elif a and os.path.exists(a[0]):
-        rows = [check(l, thumb) for l in open(a[0]).read().splitlines() if l.strip()]
+        rows = [check(l, thumb) for l in open(a[0], encoding="utf-8").read().splitlines() if l.strip()]
     else:
         print(__doc__); sys.exit(1)
     rows.sort(key=lambda r: -r["score"])
-    if as_json: print(json.dumps(rows, indent=1)); return
+    if as_json: print(json.dumps(rows, indent=1, ensure_ascii=False)); return
     for r in rows: show(r)
     print()
 

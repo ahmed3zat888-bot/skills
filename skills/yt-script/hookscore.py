@@ -13,11 +13,18 @@ WHAT THIS CAN AND CANNOT TELL YOU. Measured against 74 real short-form hooks (fi
 auto-captions, top-8 and bottom-8 by views across five channels): it separates deliberately bad
 hooks from real ones well, and it separates a creator's own hits from their own misses barely at
 all. Treat a low score as a reason to look again, never a high score as a promise.
+
+ARABIC. Hooks written in Arabic are scored with Arabic word lists and Arabic formula patterns
+(yt_text.py, hooks.json "match_ar"). That calibration set was English, so for Arabic the panel is an
+untested port of the same heuristics: use it to compare your own options, not as a benchmark.
 """
 import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FORMULAS = json.load(open(os.path.join(HERE, "hooks.json")))["hooks"]
+sys.path.insert(0, HERE)
+import yt_text as T  # noqa: E402
+
+FORMULAS = T.load_formulas(HERE)
 
 FILLER = {"basically","actually","literally","just","really","very","so","kind","sort","like",
           "guys","hey","welcome","today","video","subscribe","channel"}
@@ -25,36 +32,41 @@ VAGUE = {"amazing","incredible","insane","crazy","huge","massive","game","change
          "powerful","ultimate","best","revolutionary","mind","blowing","unbelievable"}
 CONCRETE = re.compile(r"\b(\d[\d,.]*\s?(%|k|m|x|s|m|h)?|\$\d|\d+\s?(second|minute|hour|day|week|month|year)s?)\b", re.I)
 YOU = re.compile(r"\b(you|your|you're|youre|yourself)\b", re.I)
-STAKE = re.compile(r"\b(lose|lost|wasting|waste|quit|fail|broke|cost|risk|before|stop|never|die|dying|dead)\b", re.I)
+STAKE = re.compile(r"\b(lose|loses|losing|lost|wasting|wasted|waste|quit|quitting|fail|fails|failing|failed|broke|"
+                   r"cost|costs|costing|risk|risks|before|stop|stopped|never|die|dying|dead)\b", re.I)
 CURIOSITY = re.compile(r"\b(why|how|what|which|until|before|but|nobody|almost|except|reason|actually)\b", re.I)
 
-def words(t): return re.findall(r"[a-z0-9'%$.]+", t.lower())
+def words(t): return T.tokens(t)
 
 def specificity(t):
     w = words(t)
     if not w: return 0
-    nums = len(CONCRETE.findall(t))
-    vague = sum(1 for x in w if x in VAGUE)
-    filler = sum(1 for x in w if x in FILLER)
+    t = T.normalize(t)
+    nums = len(CONCRETE.findall(t)) or len(T.UNITS_AR.findall(t))
+    vague = sum(1 for x in w if x in VAGUE) + T.count(w, T.VAGUE_AR)
+    filler = sum(1 for x in w if x in FILLER) + T.count(w, T.FILLER_AR)
     s = 34 + nums * 22 - vague * 16 - filler * 5
     # proper nouns that are not sentence-initial read as named things
     s += min(18, 6 * sum(1 for x in t.split()[1:] if x[:1].isupper()))
     return max(0, min(100, s))
 
 def address(t):
-    n = len(YOU.findall(t))
-    first = 30 if YOU.search(" ".join(t.split()[:6])) else 0
+    w = words(t)
+    n = len(YOU.findall(t)) + T.you_ar(w)
+    first = 30 if (YOU.search(" ".join(t.split()[:6])) or T.you_ar(w[:6])) else 0
     return max(0, min(100, 26 + n * 20 + first))
 
 def stakes(t):
-    n = len(STAKE.findall(t))
-    return max(0, min(100, 22 + n * 26 + (14 if CONCRETE.search(t) else 0)))
+    n = len(STAKE.findall(t)) + T.count(words(t), T.STAKE_AR)
+    t = T.normalize(t)
+    return max(0, min(100, 22 + n * 26 + (14 if (CONCRETE.search(t) or T.UNITS_AR.search(t)) else 0)))
 
 def curiosity(t):
-    n = len(CURIOSITY.findall(t))
+    n = len(CURIOSITY.findall(t)) + T.count(words(t), T.CURIOSITY_AR)
+    t = T.normalize(t)
     q = 18 if t.strip().endswith("?") else 0
     # a hook that resolves itself has no gap left
-    closed = -18 if re.search(r"\b(because|so that|which means)\b", t, re.I) else 0
+    closed = -18 if (re.search(r"\b(because|so that|which means)\b", t, re.I) or T.CLOSED_AR.search(t)) else 0
     return max(0, min(100, 24 + n * 17 + q + closed))
 
 def brevity(t):
@@ -69,11 +81,7 @@ PROPS = [("SPECIFICITY", specificity), ("ADDRESS", address), ("STAKES", stakes),
          ("CURIOSITY", curiosity), ("BREVITY", brevity)]
 
 def classify(t):
-    best, hits = None, 0
-    for f in FORMULAS:
-        n = sum(1 for p in f["match"] if re.search(p, t, re.I))
-        if n > hits: best, hits = f, n
-    return (best["name"] if best else "Unclassified"), hits
+    return T.classify(t, FORMULAS)
 
 def score(t):
     parts = {n: fn(t) for n, fn in PROPS}
@@ -109,7 +117,7 @@ def main():
     if "--hook" in a:
         lines = [a[a.index("--hook") + 1]]
     elif a and os.path.exists(a[0]):
-        lines = [l for l in open(a[0]).read().splitlines() if l.strip()]
+        lines = [l for l in open(a[0], encoding="utf-8").read().splitlines() if l.strip()]
     else:
         print(__doc__); sys.exit(1 if not a else 0)
     out = []
@@ -119,7 +127,7 @@ def main():
                     "band": band(verdict), "formula": name, "matched": hits})
     out.sort(key=lambda r: -r["verdict"])
     if as_json:
-        print(json.dumps([{k: v for k, v in r.items() if k != "matched"} for r in out], indent=1)); return
+        print(json.dumps([{k: v for k, v in r.items() if k != "matched"} for r in out], indent=1, ensure_ascii=False)); return
     for r in out:
         report(r["hook"], r["properties"], r["verdict"], r["formula"], r["matched"])
     if len(out) > 1:

@@ -41,6 +41,21 @@ Before handing anything over, write the three search queries this video should w
 title and first two description lines contain the words in those queries. If they do not, the
 problem is the title, not the description.
 
+## Getting what the video says
+
+Write from what is actually said, not from the title. If the user gives a link, fetch the transcript
+with `vidiq_video_transcript` and take the first two description lines from the video's real promise.
+
+These tools belong to the vidIQ connector. Each call spends the user's vidIQ credits, so fetch what the task needs and say what you fetched. If no `vidiq_*` tools are available, ask the user to paste or export the data instead, as before.
+
+## Language
+
+Work in the language the video is spoken in, and reply to the user in the language they write in.
+For an Arabic channel, write in Arabic, in the dialect the voice file shows (Egyptian, Gulf,
+Levantine or Modern Standard); do not default to Modern Standard for a creator who speaks a dialect.
+Write the three target queries in the script and spelling people actually type, including
+common Latin-letter spellings of Arabic terms when the niche uses them.
+
 ## The gate
 
 Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
