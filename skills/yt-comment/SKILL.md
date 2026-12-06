@@ -45,6 +45,23 @@ Sort what the user pastes into four piles and say how many are in each before wr
 Say which ONE comment to pin and why. Pin the question the most people also have, not the nicest
 one. Heart generously - it costs nothing and it is visible.
 
+## Getting the comments
+
+If the user names a video or a channel instead of pasting a thread, fetch it: `vidiq_video_comments`
+with `videoId` (or `channelId` for the newest comments across the channel), `order: "time"` for the
+first hours after an upload. Each thread carries `byChannelOwner`, which marks threads the creator
+has already answered; triage the ones without an owner reply. Use `vidiq_user_channels` to find the
+user's own channel when they say "my comments".
+
+These tools belong to the vidIQ connector. Each call spends the user's vidIQ credits, so fetch what the task needs and say what you fetched. If no `vidiq_*` tools are available, ask the user to paste or export the data instead, as before.
+
+## Language
+
+Work in the language the video is spoken in, and reply to the user in the language they write in.
+For an Arabic channel, write in Arabic, in the dialect the voice file shows (Egyptian, Gulf,
+Levantine or Modern Standard); do not default to Modern Standard for a creator who speaks a dialect.
+Reply in the commenter's language and register, which may differ from the video's.
+
 ## The gate
 
 Nothing here publishes. This skill writes and you publish. Every output ends in a block the user

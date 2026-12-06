@@ -40,6 +40,23 @@ A table: day, format, working title, the one sentence it promises, and what alre
 Then the honest line at the bottom - how many hours this costs, and what to drop first if the week
 goes wrong.
 
+## Getting the facts
+
+Do not guess the best upload day or what is half-made if you can look:
+
+- `vidiq_user_channels` identifies the user's channel.
+- `vidiq_channel_analytics` with `dimensions: ["day"]` over the last 90 days shows which weekdays
+  actually carry views. Use that instead of a rule of thumb.
+- `vidiq_video_comments` with the channel ID surfaces the most-replied comment for the cheap video.
+
+These tools belong to the vidIQ connector. Each call spends the user's vidIQ credits, so fetch what the task needs and say what you fetched. If no `vidiq_*` tools are available, ask the user to paste or export the data instead, as before.
+
+## Language
+
+Work in the language the video is spoken in, and reply to the user in the language they write in.
+For an Arabic channel, write in Arabic, in the dialect the voice file shows (Egyptian, Gulf,
+Levantine or Modern Standard); do not default to Modern Standard for a creator who speaks a dialect.
+
 ## The gate
 
 Nothing here publishes. This skill writes and you publish. Every output ends in a block the user

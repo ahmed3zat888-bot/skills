@@ -1,0 +1,369 @@
+{
+ "version": "1.1",
+ "note": "21 hook formulas for YouTube. A YouTube hook is the first 15 seconds and it does three jobs: confirm the click the title promised, raise a question the viewer cannot close, and prove the payoff exists. A hook that only does the third is a summary and it leaks. Every formula here carries the shape, a worked example, the failure mode, and the patterns hookscore.py classifies transcribed speech against.",
+ "rules": [
+  "Confirm the title in the first sentence. A hook that ignores its own title is why people leave at 0:08.",
+  "One idea. A hook carrying two promises keeps neither.",
+  "Specific beats big. '400 to 200,000 in seven months' outperforms 'massive growth'.",
+  "Show the artifact inside 20 seconds if you promised one.",
+  "Never open with who you are. The subscribe pitch has not been earned yet."
+ ],
+ "hooks": [
+  {
+   "id": "the-statistic",
+   "name": "The Statistic",
+   "shape": "A number the viewer did not know, stated flat, then the consequence.",
+   "example": "97% of the people who start a channel quit before video 30. Here is what the other 3% do differently.",
+   "fails_when": "Dies if the number is vague or unverifiable. Say the source out loud.",
+   "match": [
+    "\\b\\d+(\\.\\d+)?\\s?%",
+    "\\b\\d+ (out of|in) \\d+\\b",
+    "\\b\\d{2,}(,\\d{3})+\\b"
+   ],
+   "match_ar": [
+    "\\b\\d+ (من|من كل|من أصل) \\d+\\b",
+    "\\b(بالمئة|بالمائة|في المئة|في المية)\\b",
+    "\\b\\d+ (ألف|مليون)\\b"
+   ]
+  },
+  {
+   "id": "someone-elses-result",
+   "name": "Someone Else's Result",
+   "shape": "A named person's outcome, then the mechanism.",
+   "example": "This channel went from 400 subscribers to 200,000 in seven months on one format. I mapped it.",
+   "fails_when": "Do not invent the number. If you cannot name the channel, use a different formula.",
+   "match": [
+    "\\bthis (channel|guy|creator|account)\\b",
+    "\\bwent from .* to\\b",
+    "\\bin (a|one|two|three|\\d+) (week|month|year)s?\\b"
+   ],
+   "match_ar": [
+    "\\b(هذه|هذا|هاذي|دي|ده) (القناة|الشخص|الشاب|الحساب|الرجل|البنت)\\b",
+    "\\bمن .* (إلى|ل) ?\\d",
+    "\\b(في|خلال) (أسبوع|شهر|سنة|عام|\\d+ (أسابيع|أشهر|شهور|سنوات|أيام|يوم|شهر|أسبوع))\\b"
+   ]
+  },
+  {
+   "id": "the-mistake",
+   "name": "The Mistake",
+   "shape": "Name the error the viewer is probably making right now.",
+   "example": "Your first 30 seconds are why nobody finishes your videos. It is not the topic.",
+   "fails_when": "Only works if the mistake is common and the viewer can check it in one second.",
+   "match": [
+    "\\byou('re| are) (probably |still )?(doing|making)\\b",
+    "\\bthe (mistake|reason) (everyone|most people|nobody)\\b",
+    "\\bstop (doing )?\\b"
+   ],
+   "match_ar": [
+    "\\b(أنت|انتي|أنتم) (غالبا |على الأرجح |لسه |ما زلت |مازلت )?(تفعل|تعمل|ترتكب|بتعمل|تسوي)\\b",
+    "\\b(الخطأ|الغلطة|الغلط|السبب) (اللي|الذي|التي)\\b",
+    "\\b(توقف عن|بطل|وقف)\\b"
+   ]
+  },
+  {
+   "id": "contrarian-flip",
+   "name": "Contrarian Flip",
+   "shape": "State the accepted advice, then reject it.",
+   "example": "Everyone says post daily. I posted once a week for a year and tripled the channel.",
+   "fails_when": "Needs evidence in the next 15 seconds or it reads as contrarian for its own sake.",
+   "match": [
+    "\\beveryone (says|thinks|tells you)\\b",
+    "\\bis (actually )?wrong\\b",
+    "\\bnobody (tells|talks about)\\b"
+   ],
+   "match_ar": [
+    "\\b(الكل|الجميع|كل الناس|كلهم) (يقول|يقولون|بيقول|بيقولوا|يظن|يعتقد|يعتقدون|فاكر|فاكرين|ينصحك|ينصحونك)\\b",
+    "\\b(خطأ|غلط|خاطئ|غير صحيح|مش صح)\\b",
+    "\\b(لا أحد|ما حد|ماحد|محدش) (يخبرك|يقول لك|يقولك|قالك|بيقولك|يتكلم عن|بيتكلم عن|يتحدث عن)\\b"
+   ]
+  },
+  {
+   "id": "the-reveal",
+   "name": "The Reveal",
+   "shape": "Promise a specific thing will be shown, then show it.",
+   "example": "I am going to show you the exact prompt, on screen, that wrote this video.",
+   "fails_when": "You have to actually show it, early. A reveal at 8:00 is a retention cliff at 1:00.",
+   "match": [
+    "\\bI('m| am) going to show you\\b",
+    "\\bhere('s| is) (the|exactly)\\b",
+    "\\bon screen\\b"
+   ],
+   "match_ar": [
+    "\\b(سأريك|سأريكم|ساوريك|هوريك|هوريكم|راح اوريك|بوريك|سأعرض)\\b",
+    "\\b(هذا هو|هذه هي|إليك|إليكم) (بالضبط|بالظبط)?",
+    "\\bعلى الشاشة\\b"
+   ]
+  },
+  {
+   "id": "the-superlative",
+   "name": "The Superlative",
+   "shape": "The single best/worst/fastest of a category.",
+   "example": "This is the fastest way to turn one long video into thirty Shorts.",
+   "fails_when": "Superlatives are cheap. Earn it by naming what it beat.",
+   "match": [
+    "\\bthe (best|worst|fastest|easiest|only)\\b",
+    "\\bnumber one\\b"
+   ],
+   "match_ar": [
+    "\\b(أفضل|أسوأ|أسرع|أسهل|أقوى|أرخص|أهم|أحسن|أوحش)\\b",
+    "\\b(رقم واحد|رقم 1|الوحيد|الوحيدة)\\b"
+   ]
+  },
+  {
+   "id": "the-clock",
+   "name": "The Clock",
+   "shape": "Bound the payoff in time.",
+   "example": "In the next six minutes you will have a working title, thumbnail and script for your next video.",
+   "fails_when": "The clock has to be true. Overrun it and the next video's hook is not believed.",
+   "match": [
+    "\\bin (the next )?\\d+ (seconds|minutes|hours)\\b",
+    "\\bby the end of this video\\b",
+    "\\bunder \\d+\\b"
+   ],
+   "match_ar": [
+    "\\b(في|خلال)( أقل من)? \\d+ (ثانية|ثواني|ثوان|دقيقة|دقائق|دقايق|ساعة|ساعات)\\b",
+    "\\b(في|خلال) (دقيقة|دقيقتين|ساعة|ساعتين)\\b",
+    "\\b(في|ب)?(نهاية|آخر) (هذا )?(الفيديو|المقطع)\\b",
+    "\\bأقل من \\d+\\b"
+   ]
+  },
+  {
+   "id": "i-tried-it",
+   "name": "I Tried It",
+   "shape": "First-person experiment with a stated cost.",
+   "example": "I let an AI run my channel for 30 days. I did not touch the uploads.",
+   "fails_when": "Needs a real cost - time, money, risk - or there is no stake.",
+   "match": [
+    "\\bI (tried|spent|tested|let|gave)\\b",
+    "\\bfor \\d+ (days|weeks|months)\\b",
+    "\\bso you don'?t have to\\b"
+   ],
+   "match_ar": [
+    "\\b(جربت|قضيت|أمضيت|اختبرت|صرفت|دفعت|خليت|تركت|اديت|أعطيت)\\b",
+    "\\b(لمدة) \\d+ (يوم|أيام|أسبوع|أسابيع|شهر|أشهر|شهور)\\b",
+    "\\b(حتى لا|عشان ما|علشان ما|لكي لا|كي لا) (تضطر|تحتاج|تجرب|تعمل)"
+   ]
+  },
+  {
+   "id": "the-question",
+   "name": "The Question",
+   "shape": "Ask the exact question the viewer typed into search.",
+   "example": "Why do your videos die at 30 seconds when the topic is fine?",
+   "fails_when": "Must be the viewer's question, not yours. Pull it from your own comments.",
+   "match": [
+    "^(why|how|what|when|should|can|do|does|is)\\b",
+    "\\?\\s*$"
+   ],
+   "match_ar": [
+    "^(لماذا|ليش|ليه|كيف|ازاي|ماذا|ما|متى|امتى|هل|ايش|ايه|وش|شو|مين|من)\\b"
+   ]
+  },
+  {
+   "id": "the-before-after",
+   "name": "Before and After",
+   "shape": "Two states, one cut between them.",
+   "example": "This was my thumbnail. This is my thumbnail now. Same video, four times the click-through.",
+   "fails_when": "Only works with a visual. Do not use it on a talking-head-only video.",
+   "match": [
+    "\\bbefore\\b.*\\bafter\\b",
+    "\\bthis was\\b.*\\bthis is\\b",
+    "\\bused to\\b"
+   ],
+   "match_ar": [
+    "\\bقبل\\b.*\\bبعد\\b",
+    "\\bكان(ت)?\\b.*\\b(الآن|دلوقتي|الحين|هلق)\\b",
+    "\\b(كنت|كنا)\\b"
+   ]
+  },
+  {
+   "id": "the-teardown",
+   "name": "The Teardown",
+   "shape": "Take a real thing apart in public.",
+   "example": "I pulled the nine most-viewed AI videos of the month and broke down what the titles share.",
+   "fails_when": "Name what you pulled and how many. A teardown of one example is an anecdote.",
+   "match": [
+    "\\b(broke|break|breaking) (it )?down\\b",
+    "\\bteardown\\b",
+    "\\banalys(ed|ed|is|e)\\b",
+    "\\bI pulled\\b"
+   ],
+   "match_ar": [
+    "\\b(تحليل|حللت|نحلل|أحلل|تفكيك|فككت|نفكك|تشريح)\\b",
+    "\\bبالتفصيل\\b"
+   ]
+  },
+  {
+   "id": "the-stack",
+   "name": "The Stack",
+   "shape": "Two named tools combined into one outcome.",
+   "example": "Claude plus your YouTube Studio export gives you next week's upload schedule in one prompt.",
+   "fails_when": "Both tools must be nameable and the outcome must need both.",
+   "match": [
+    "\\b\\w+ (plus|\\+) \\w+\\b",
+    "\\bcombine\\b",
+    "\\btogether\\b"
+   ],
+   "match_ar": [
+    "\\b\\w+ \\+ \\w+\\b",
+    "\\b(دمج|ادمج|اجمع|دمجت|جمعت|الجمع بين)\\b",
+    "\\b(مع بعض|معا|سوا)\\b"
+   ]
+  },
+  {
+   "id": "the-warning",
+   "name": "The Warning",
+   "shape": "A cost the viewer is about to pay.",
+   "example": "Do not upload another video until you check this one setting.",
+   "fails_when": "If the cost is small the hook is a lie. Reserve it.",
+   "match": [
+    "\\bdo not\\b",
+    "\\bdon'?t (upload|post|publish|start)\\b",
+    "\\bbefore you\\b",
+    "\\bstop\\b"
+   ],
+   "match_ar": [
+    "\\bلا ت\\w+\\b",
+    "\\bما ت\\w+ش\\b",
+    "\\bقبل (أن|ما) ت\\w+\\b",
+    "\\b(احذر|انتبه|تحذير|حذاري|اوعى|إياك)\\b"
+   ]
+  },
+  {
+   "id": "the-list",
+   "name": "The List",
+   "shape": "A counted set, with the count in the first line.",
+   "example": "Seven things I would do differently if I started a channel in 2026.",
+   "fails_when": "The count must be exact and every item must be different in kind.",
+   "match": [
+    "^\\d+ \\w+",
+    "\\b(here are|these are) \\d+\\b"
+   ],
+   "match_ar": [
+    "\\b(هذه|هذي|دي|إليك|إليكم|هنا) \\d+\\b",
+    "^(ثلاث|ثلاثة|أربع|أربعة|خمس|خمسة|ست|ستة|سبع|سبعة|ثمان|ثمانية|تسع|تسعة|عشر|عشرة)\\b"
+   ]
+  },
+  {
+   "id": "the-receipt",
+   "name": "The Receipt",
+   "shape": "Show the artifact first, explain second.",
+   "example": "This is the analytics page. This video did 40% of the channel's watch time. Here is why.",
+   "fails_when": "Requires a real screenshot. A described receipt is not a receipt.",
+   "match": [
+    "\\bthis is (the|my)\\b",
+    "\\bscreenshot\\b",
+    "\\bproof\\b",
+    "\\breceipts?\\b"
+   ],
+   "match_ar": [
+    "\\b(لقطة شاشة|سكرين شوت|سكرين)\\b",
+    "\\b(الدليل|دليل|إثبات|برهان)\\b",
+    "\\b(فاتورة|الفاتورة|إيصال|وصل)\\b"
+   ]
+  },
+  {
+   "id": "the-insider",
+   "name": "The Insider",
+   "shape": "Information from inside a system.",
+   "example": "YouTube tells you which videos are underperforming. Almost nobody opens the report.",
+   "fails_when": "Do not claim insider access you do not have.",
+   "match": [
+    "\\b(nobody|almost nobody|most people) (knows?|opens?|uses?)\\b",
+    "\\bhidden\\b",
+    "\\bburied\\b"
+   ],
+   "match_ar": [
+    "\\b(لا أحد|ما حد|محدش|ماحد|قليلون|القليل|معظم الناس|أغلب الناس) (يعرف|يعرفون|بيعرف|يعرفها|يفتح|يستخدم|يستخدمون|بيستخدم)",
+    "\\b(مخفي|مخفية|المخفي|خفي|خفية|مدفون|مدفونة|سري|سرية)\\b"
+   ]
+  },
+  {
+   "id": "the-impossible",
+   "name": "The Impossible Claim",
+   "shape": "State something that sounds untrue, then prove it.",
+   "example": "You can write, title, thumbnail and schedule a week of videos without opening a single editor.",
+   "fails_when": "The proof has to start within 20 seconds or it reads as clickbait.",
+   "match": [
+    "\\bwithout\\b",
+    "\\bnever\\b",
+    "\\bin one\\b",
+    "\\bzero\\b"
+   ],
+   "match_ar": [
+    "\\b(بدون|من غير|بلا)\\b",
+    "\\b(أبدا|مستحيل)\\b",
+    "\\bصفر\\b"
+   ]
+  },
+  {
+   "id": "the-comparison",
+   "name": "The Comparison",
+   "shape": "Two named options, one winner.",
+   "example": "I wrote the same video three ways. One of them held 62% and the other two did not.",
+   "fails_when": "Say the losing option out loud. A comparison with no loser is an advert.",
+   "match": [
+    "\\bvs\\.?\\b",
+    "\\bversus\\b",
+    "\\bwhich (one )?(is|wins)\\b",
+    "\\bsame .* (three|two) ways\\b"
+   ],
+   "match_ar": [
+    "\\b(ضد|مقابل|مقارنة)\\b",
+    "\\b(أيهما|أيهم|أي واحد|مين) (أفضل|أحسن|يفوز|يكسب|أقوى)"
+   ]
+  },
+  {
+   "id": "the-origin",
+   "name": "The Origin",
+   "shape": "Where a result actually came from.",
+   "example": "Every video on this channel starts in the same 12-line file. Here it is.",
+   "fails_when": "Works once per channel. It is a reveal about you, and you only have one.",
+   "match": [
+    "\\bevery (video|post) .* starts\\b",
+    "\\bit all (starts|started)\\b",
+    "\\bthe (real )?reason\\b"
+   ],
+   "match_ar": [
+    "\\b(كل شيء|كل شي|كل حاجة|الموضوع كله) (بدأ|بدا|يبدأ|بيبدأ)\\b",
+    "\\b(السبب الحقيقي|السبب الفعلي|أصل الحكاية|بداية القصة)\\b"
+   ]
+  },
+  {
+   "id": "the-deadline",
+   "name": "The Deadline",
+   "shape": "Something is changing on a date.",
+   "example": "The old description format stops mattering this month. Here is what replaces it.",
+   "fails_when": "Only use with a real, checkable date. This is the fastest formula to lose trust with.",
+   "match": [
+    "\\b(this|next) (week|month|year)\\b",
+    "\\bis changing\\b",
+    "\\bno longer\\b",
+    "\\bas of\\b"
+   ],
+   "match_ar": [
+    "\\b(الأسبوع|الشهر|السنة|العام) (القادم|القادمة|الجاي|الجاية|المقبل|هذا|ده|دي)\\b",
+    "\\b(يتغير|سيتغير|هيتغير|راح يتغير|بيتغير|تتغير|ستتغير)\\b",
+    "\\b(لم يعد|لم تعد|ما عاد|مبقاش|ما بقاش|لن يكون)\\b",
+    "\\b(ابتداء من|اعتبارا من|بدءا من)\\b"
+   ]
+  },
+  {
+   "id": "the-direct-address",
+   "name": "The Direct Address",
+   "shape": "Name the exact viewer in the first six words.",
+   "example": "If you have under a thousand subscribers, this is the only video you need this week.",
+   "fails_when": "Narrow beats broad. 'If you make videos' addresses nobody.",
+   "match": [
+    "^if you\\b",
+    "\\bfor (anyone|everyone|people) who\\b",
+    "\\byou specifically\\b"
+   ],
+   "match_ar": [
+    "^(إذا|لو|إن) (كنت|أنت|كان عندك|عندك)\\b",
+    "\\b(لكل|لأي) (من|شخص|واحد|حد)\\b",
+    "\\b(أنت بالذات|أنت تحديدا|أنت شخصيا)\\b"
+   ]
+  }
+ ],
+ "note_ar": "match_ar holds Arabic patterns (Modern Standard plus common Egyptian and Gulf forms). yt_text.py folds spelling variants in both the text and these patterns before matching."
+}

@@ -1,5 +1,5 @@
 {
- "version": "1.0",
+ "version": "1.1",
  "note": "21 hook formulas for YouTube. A YouTube hook is the first 15 seconds and it does three jobs: confirm the click the title promised, raise a question the viewer cannot close, and prove the payoff exists. A hook that only does the third is a summary and it leaks. Every formula here carries the shape, a worked example, the failure mode, and the patterns hookscore.py classifies transcribed speech against.",
  "rules": [
   "Confirm the title in the first sentence. A hook that ignores its own title is why people leave at 0:08.",
@@ -19,6 +19,11 @@
     "\\b\\d+(\\.\\d+)?\\s?%",
     "\\b\\d+ (out of|in) \\d+\\b",
     "\\b\\d{2,}(,\\d{3})+\\b"
+   ],
+   "match_ar": [
+    "\\b\\d+ (من|من كل|من أصل) \\d+\\b",
+    "\\b(بالمئة|بالمائة|في المئة|في المية)\\b",
+    "\\b\\d+ (ألف|مليون)\\b"
    ]
   },
   {
@@ -31,6 +36,11 @@
     "\\bthis (channel|guy|creator|account)\\b",
     "\\bwent from .* to\\b",
     "\\bin (a|one|two|three|\\d+) (week|month|year)s?\\b"
+   ],
+   "match_ar": [
+    "\\b(هذه|هذا|هاذي|دي|ده) (القناة|الشخص|الشاب|الحساب|الرجل|البنت)\\b",
+    "\\bمن .* (إلى|ل) ?\\d",
+    "\\b(في|خلال) (أسبوع|شهر|سنة|عام|\\d+ (أسابيع|أشهر|شهور|سنوات|أيام|يوم|شهر|أسبوع))\\b"
    ]
   },
   {
@@ -43,6 +53,11 @@
     "\\byou('re| are) (probably |still )?(doing|making)\\b",
     "\\bthe (mistake|reason) (everyone|most people|nobody)\\b",
     "\\bstop (doing )?\\b"
+   ],
+   "match_ar": [
+    "\\b(أنت|انتي|أنتم) (غالبا |على الأرجح |لسه |ما زلت |مازلت )?(تفعل|تعمل|ترتكب|بتعمل|تسوي)\\b",
+    "\\b(الخطأ|الغلطة|الغلط|السبب) (اللي|الذي|التي)\\b",
+    "\\b(توقف عن|بطل|وقف)\\b"
    ]
   },
   {
@@ -55,6 +70,11 @@
     "\\beveryone (says|thinks|tells you)\\b",
     "\\bis (actually )?wrong\\b",
     "\\bnobody (tells|talks about)\\b"
+   ],
+   "match_ar": [
+    "\\b(الكل|الجميع|كل الناس|كلهم) (يقول|يقولون|بيقول|بيقولوا|يظن|يعتقد|يعتقدون|فاكر|فاكرين|ينصحك|ينصحونك)\\b",
+    "\\b(خطأ|غلط|خاطئ|غير صحيح|مش صح)\\b",
+    "\\b(لا أحد|ما حد|ماحد|محدش) (يخبرك|يقول لك|يقولك|قالك|بيقولك|يتكلم عن|بيتكلم عن|يتحدث عن)\\b"
    ]
   },
   {
@@ -67,6 +87,11 @@
     "\\bI('m| am) going to show you\\b",
     "\\bhere('s| is) (the|exactly)\\b",
     "\\bon screen\\b"
+   ],
+   "match_ar": [
+    "\\b(سأريك|سأريكم|ساوريك|هوريك|هوريكم|راح اوريك|بوريك|سأعرض)\\b",
+    "\\b(هذا هو|هذه هي|إليك|إليكم) (بالضبط|بالظبط)?",
+    "\\bعلى الشاشة\\b"
    ]
   },
   {
@@ -78,6 +103,10 @@
    "match": [
     "\\bthe (best|worst|fastest|easiest|only)\\b",
     "\\bnumber one\\b"
+   ],
+   "match_ar": [
+    "\\b(أفضل|أسوأ|أسرع|أسهل|أقوى|أرخص|أهم|أحسن|أوحش)\\b",
+    "\\b(رقم واحد|رقم 1|الوحيد|الوحيدة)\\b"
    ]
   },
   {
@@ -90,6 +119,12 @@
     "\\bin (the next )?\\d+ (seconds|minutes|hours)\\b",
     "\\bby the end of this video\\b",
     "\\bunder \\d+\\b"
+   ],
+   "match_ar": [
+    "\\b(في|خلال)( أقل من)? \\d+ (ثانية|ثواني|ثوان|دقيقة|دقائق|دقايق|ساعة|ساعات)\\b",
+    "\\b(في|خلال) (دقيقة|دقيقتين|ساعة|ساعتين)\\b",
+    "\\b(في|ب)?(نهاية|آخر) (هذا )?(الفيديو|المقطع)\\b",
+    "\\bأقل من \\d+\\b"
    ]
   },
   {
@@ -102,6 +137,11 @@
     "\\bI (tried|spent|tested|let|gave)\\b",
     "\\bfor \\d+ (days|weeks|months)\\b",
     "\\bso you don'?t have to\\b"
+   ],
+   "match_ar": [
+    "\\b(جربت|قضيت|أمضيت|اختبرت|صرفت|دفعت|خليت|تركت|اديت|أعطيت)\\b",
+    "\\b(لمدة) \\d+ (يوم|أيام|أسبوع|أسابيع|شهر|أشهر|شهور)\\b",
+    "\\b(حتى لا|عشان ما|علشان ما|لكي لا|كي لا) (تضطر|تحتاج|تجرب|تعمل)"
    ]
   },
   {
@@ -113,6 +153,9 @@
    "match": [
     "^(why|how|what|when|should|can|do|does|is)\\b",
     "\\?\\s*$"
+   ],
+   "match_ar": [
+    "^(لماذا|ليش|ليه|كيف|ازاي|ماذا|ما|متى|امتى|هل|ايش|ايه|وش|شو|مين|من)\\b"
    ]
   },
   {
@@ -125,6 +168,11 @@
     "\\bbefore\\b.*\\bafter\\b",
     "\\bthis was\\b.*\\bthis is\\b",
     "\\bused to\\b"
+   ],
+   "match_ar": [
+    "\\bقبل\\b.*\\bبعد\\b",
+    "\\bكان(ت)?\\b.*\\b(الآن|دلوقتي|الحين|هلق)\\b",
+    "\\b(كنت|كنا)\\b"
    ]
   },
   {
@@ -138,6 +186,10 @@
     "\\bteardown\\b",
     "\\banalys(ed|ed|is|e)\\b",
     "\\bI pulled\\b"
+   ],
+   "match_ar": [
+    "\\b(تحليل|حللت|نحلل|أحلل|تفكيك|فككت|نفكك|تشريح)\\b",
+    "\\bبالتفصيل\\b"
    ]
   },
   {
@@ -150,6 +202,11 @@
     "\\b\\w+ (plus|\\+) \\w+\\b",
     "\\bcombine\\b",
     "\\btogether\\b"
+   ],
+   "match_ar": [
+    "\\b\\w+ \\+ \\w+\\b",
+    "\\b(دمج|ادمج|اجمع|دمجت|جمعت|الجمع بين)\\b",
+    "\\b(مع بعض|معا|سوا)\\b"
    ]
   },
   {
@@ -163,6 +220,12 @@
     "\\bdon'?t (upload|post|publish|start)\\b",
     "\\bbefore you\\b",
     "\\bstop\\b"
+   ],
+   "match_ar": [
+    "\\bلا ت\\w+\\b",
+    "\\bما ت\\w+ش\\b",
+    "\\bقبل (أن|ما) ت\\w+\\b",
+    "\\b(احذر|انتبه|تحذير|حذاري|اوعى|إياك)\\b"
    ]
   },
   {
@@ -174,6 +237,10 @@
    "match": [
     "^\\d+ \\w+",
     "\\b(here are|these are) \\d+\\b"
+   ],
+   "match_ar": [
+    "\\b(هذه|هذي|دي|إليك|إليكم|هنا) \\d+\\b",
+    "^(ثلاث|ثلاثة|أربع|أربعة|خمس|خمسة|ست|ستة|سبع|سبعة|ثمان|ثمانية|تسع|تسعة|عشر|عشرة)\\b"
    ]
   },
   {
@@ -187,6 +254,11 @@
     "\\bscreenshot\\b",
     "\\bproof\\b",
     "\\breceipts?\\b"
+   ],
+   "match_ar": [
+    "\\b(لقطة شاشة|سكرين شوت|سكرين)\\b",
+    "\\b(الدليل|دليل|إثبات|برهان)\\b",
+    "\\b(فاتورة|الفاتورة|إيصال|وصل)\\b"
    ]
   },
   {
@@ -199,6 +271,10 @@
     "\\b(nobody|almost nobody|most people) (knows?|opens?|uses?)\\b",
     "\\bhidden\\b",
     "\\bburied\\b"
+   ],
+   "match_ar": [
+    "\\b(لا أحد|ما حد|محدش|ماحد|قليلون|القليل|معظم الناس|أغلب الناس) (يعرف|يعرفون|بيعرف|يعرفها|يفتح|يستخدم|يستخدمون|بيستخدم)",
+    "\\b(مخفي|مخفية|المخفي|خفي|خفية|مدفون|مدفونة|سري|سرية)\\b"
    ]
   },
   {
@@ -212,6 +288,11 @@
     "\\bnever\\b",
     "\\bin one\\b",
     "\\bzero\\b"
+   ],
+   "match_ar": [
+    "\\b(بدون|من غير|بلا)\\b",
+    "\\b(أبدا|مستحيل)\\b",
+    "\\bصفر\\b"
    ]
   },
   {
@@ -225,6 +306,10 @@
     "\\bversus\\b",
     "\\bwhich (one )?(is|wins)\\b",
     "\\bsame .* (three|two) ways\\b"
+   ],
+   "match_ar": [
+    "\\b(ضد|مقابل|مقارنة)\\b",
+    "\\b(أيهما|أيهم|أي واحد|مين) (أفضل|أحسن|يفوز|يكسب|أقوى)"
    ]
   },
   {
@@ -237,6 +322,10 @@
     "\\bevery (video|post) .* starts\\b",
     "\\bit all (starts|started)\\b",
     "\\bthe (real )?reason\\b"
+   ],
+   "match_ar": [
+    "\\b(كل شيء|كل شي|كل حاجة|الموضوع كله) (بدأ|بدا|يبدأ|بيبدأ)\\b",
+    "\\b(السبب الحقيقي|السبب الفعلي|أصل الحكاية|بداية القصة)\\b"
    ]
   },
   {
@@ -250,6 +339,12 @@
     "\\bis changing\\b",
     "\\bno longer\\b",
     "\\bas of\\b"
+   ],
+   "match_ar": [
+    "\\b(الأسبوع|الشهر|السنة|العام) (القادم|القادمة|الجاي|الجاية|المقبل|هذا|ده|دي)\\b",
+    "\\b(يتغير|سيتغير|هيتغير|راح يتغير|بيتغير|تتغير|ستتغير)\\b",
+    "\\b(لم يعد|لم تعد|ما عاد|مبقاش|ما بقاش|لن يكون)\\b",
+    "\\b(ابتداء من|اعتبارا من|بدءا من)\\b"
    ]
   },
   {
@@ -262,7 +357,13 @@
     "^if you\\b",
     "\\bfor (anyone|everyone|people) who\\b",
     "\\byou specifically\\b"
+   ],
+   "match_ar": [
+    "^(إذا|لو|إن) (كنت|أنت|كان عندك|عندك)\\b",
+    "\\b(لكل|لأي) (من|شخص|واحد|حد)\\b",
+    "\\b(أنت بالذات|أنت تحديدا|أنت شخصيا)\\b"
    ]
   }
- ]
+ ],
+ "note_ar": "match_ar holds Arabic patterns (Modern Standard plus common Egyptian and Gulf forms). yt_text.py folds spelling variants in both the text and these patterns before matching."
 }

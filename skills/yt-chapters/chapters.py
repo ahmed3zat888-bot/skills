@@ -14,16 +14,28 @@ the pause was and how much the vocabulary changes across it. It is a first draft
 summariser.
 """
 import json, os, re, sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "yt-edit"))
-from deadair import load, parse_ts  # noqa: E402  (same parser, one implementation)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from deadair import load, parse_ts  # noqa: E402  (this folder's copy of the yt-edit parser)
+import yt_text as T  # noqa: E402
 
 STOP = set("the a an of for to in on and or is are was were be been with this that it as at by from "
            "you your i my we our they them he she but so if then than there here what which who how "
            "when where why not no yes do does did just really very like about into over out up down "
            "can could will would should have has had get got make made go going went one two".split())
 
-def keywords(text):
-    return {w for w in re.findall(r"[a-z']{4,}", text.lower()) if w not in STOP}
+def keyword_list(text):
+    """Topic words in order: Latin words of 4+ letters, Arabic words of 3+ with the article removed."""
+    out = []
+    for base, shown in T.stems(text):
+        if base[0].isdigit() or base in STOP or T.hit(base, T.STOP_AR): continue
+        if len(base) >= (3 if T.is_arabic(base) else 4):
+            SHOWN.setdefault(base, shown)
+            out.append(base)
+    return out
+
+SHOWN = {}   # stem -> the word as it was first written, for the draft titles
+
+def keywords(text): return set(keyword_list(text))
 
 def mmss(t):
     t = int(t); h, m, s = t // 3600, (t % 3600) // 60, t % 60
@@ -57,14 +69,14 @@ def main():
     for n, t in enumerate(picked):
         end = picked[n + 1] if n + 1 < len(picked) else dur
         text = " ".join(c[2] for c in cues if c[0] >= t and c[1] <= end)
-        kw = [w for w in keywords(text)]
-        kw.sort(key=lambda w: -text.lower().count(w))
-        title = " ".join(w.capitalize() for w in kw[:3]) or "Section"
+        kl = keyword_list(text)
+        kw = sorted(set(kl), key=lambda w: (-kl.count(w), kl.index(w)))
+        title = " ".join(SHOWN.get(w, w).capitalize() for w in kw[:3]) or "Section"
         chapters.append({"start": round(t, 2), "label": mmss(t), "draft_title": title,
                          "seconds": round(end - t, 2)})
     ok = len(chapters) >= 3 and chapters[0]["start"] == 0 and all(c["seconds"] >= MIN for c in chapters)
     if as_json:
-        print(json.dumps({"valid": ok, "chapters": chapters}, indent=1)); return
+        print(json.dumps({"valid": ok, "chapters": chapters}, indent=1, ensure_ascii=False)); return
     print()
     for c in chapters: print(f"  {c['label']} {c['draft_title']}")
     print(f"\n  {len(chapters)} chapters"

@@ -33,6 +33,27 @@ It does not touch media. It has no opinion about your B-roll. A 40% cut on the r
 of SPEECH, and if the video has a long silent demo in it that number is wrong - check the report
 against the footage before you trust the runtime at the bottom.
 
+## Getting the transcript
+
+Dead air can only be measured on a transcript with start AND end times: an `.srt`, `.vtt` or whisper
+`.json` of the raw recording. Ask for that first.
+
+For a video that is already published, `vidiq_video_transcript` returns `[m:ss] text` lines. Save
+its output as `.txt` (or the whole result as `.json`) and `deadair.py` reads it, but those lines have
+start times only: the report covers FILLER and REPEAT and says DEAD was skipped. Tell the user that
+limit plainly instead of presenting a partial report as complete.
+
+These tools belong to the vidIQ connector. Each call spends the user's vidIQ credits, so fetch what the task needs and say what you fetched. If no `vidiq_*` tools are available, ask the user to paste or export the data instead, as before.
+
+## Language
+
+Work in the language the video is spoken in, and reply to the user in the language they write in.
+For an Arabic channel, write in Arabic, in the dialect the voice file shows (Egyptian, Gulf,
+Levantine or Modern Standard); do not default to Modern Standard for a creator who speaks a dialect.
+`deadair.py` recognises Arabic filler cues and restarts.
+
+Run the tools from this skill's folder. Everything they need is in it.
+
 ## The gate
 
 Nothing here publishes. This skill writes and you publish. Every output ends in a block the user
