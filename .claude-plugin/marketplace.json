@@ -95,6 +95,25 @@
         "./skills/replica-launch",
         "./skills/replica-deploy"
       ]
+    },
+    {
+      "name": "youtube-agent",
+      "description": "Eleven skills (by Jake Schincariol, MIT) for running a YouTube channel: scored hook and script writing, title and thumbnail linting, edit decision lists, comment replies, weekly planning, niche outlier research, retention analysis, Shorts cutting, descriptions and tags, chapters, and a channel audit. Nothing publishes",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/yt-script",
+        "./skills/yt-package",
+        "./skills/yt-edit",
+        "./skills/yt-comment",
+        "./skills/yt-plan",
+        "./skills/yt-viral",
+        "./skills/yt-retention",
+        "./skills/yt-shorts",
+        "./skills/yt-seo",
+        "./skills/yt-chapters",
+        "./skills/yt-audit"
+      ]
     }
   ]
 }
