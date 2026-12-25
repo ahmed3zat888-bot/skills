@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "effectcraft": {
+      "type": "stdio",
+      "command": "effectcraft-cli",
+      "args": [
+        "mcp"
+      ],
+      "env": {}
+    }
+  }
+}
